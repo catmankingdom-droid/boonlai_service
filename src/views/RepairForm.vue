@@ -5,6 +5,7 @@ import CustomerAutocomplete from '@/stores/CustomerAutocomplete.vue'
 import CustomerForm, { type CreatedCustomer } from '../stores/CustomerForm.vue'
 import CarForm from '@/stores/CarForm.vue'
 import CarAutocomplete from '@/stores/CarAutocomplete.vue'
+import DiagnosticsField from '@/stores/DiagnosticsField.vue'
 
 export interface RepairFormData {
     customer_id: number | null
@@ -26,6 +27,7 @@ const getPayload = (): RepairFormData => ({
 
 const isNewCustomer = ref(false)
 const isNewVehicle = ref(false)
+
 const errorMessage = ref<string | null>(null);
 const successMessage = ref<string | null>(null)
 const isProcessing = ref(false)
@@ -44,6 +46,7 @@ const RepairId = ref<number | null>(null)
 const customerFormRef = ref<InstanceType<typeof CustomerForm> | null>(null)
 const autocompletecustomerRef = ref<InstanceType<typeof CustomerAutocomplete> | null>(null)
 const vehicleForm = ref<InstanceType<typeof CarForm> | null>(null)
+const DiagnosticsForm = ref<InstanceType<typeof DiagnosticsField> | null>(null)
 
 const handleCustomerSelect = (customer: any) => {
     selectedCustomerId.value = customer.id
@@ -98,6 +101,14 @@ const submitForm = async () => {
     successMessage.value = null
     isProcessing.value = true
 
+    /*
+    if(RepairId){
+
+    }
+    กำลังจะทำให้สามารถแก้ใบซ่อมได้
+    +
+    หลังจากบันทึกใบซ่อมเข้าฐานข้อมูล ตัว isnewcustomer&isnewvehicle จะเป็น false + เป็นค่าที่บันทึกในฐานข้อมูล
+    */
     try {
         const resolvedCustomerId = await resolveCustomerId()
         if (!resolvedCustomerId) {
@@ -134,7 +145,12 @@ const submitForm = async () => {
     } finally {
         isProcessing.value = false
     }
+
+    DiagnosticsForm.value.saveToDatabase(RepairId.value)
+
 }
+
+
 </script>
 
 <template>
@@ -150,7 +166,7 @@ const submitForm = async () => {
 
         </header>
         <hr>
-        <div class="col-start-1 col-span-6 border-blue-500 m-4">
+        <div class="col-start-1 col-span-6 border-blue-500 m-4 gap-4">
             <h1 v-show="ข้อความแจ้งเตือนเฉพาะเรื่อง != null">{{ ข้อความแจ้งเตือนเฉพาะเรื่อง }}</h1>
             <br>
             <div class="grid  grid-cols-12 gap-8 items-start">
@@ -252,8 +268,17 @@ const submitForm = async () => {
                     </div>
                 </div>
             </div>
+            <br>
+            <div class="grid  grid-cols-2 gap-8 items-start">
+                <div class="">
 
 
+                    <DiagnosticsField ref="DiagnosticsForm" />
+
+
+                </div>
+            </div>
+            <br>
         </div>
     </main>
 </template>

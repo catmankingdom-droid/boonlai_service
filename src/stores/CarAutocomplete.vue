@@ -78,7 +78,7 @@ const handleFocus = () => {
         <!-- กรณีพิมพ์ค้นหาแล้วไม่พบข้อมูล -->
         <div v-if="isOpen && searchQuery.trim() && vehicles.length === 0"
             style="position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; border: 1px solid #d1d5db; border-radius: 0 0 6px 6px; padding: 12px; text-align: center; color: #9ca3af; z-index: 20; font-size: 0.9rem;">
-            ไม่พบรายชื่อลูกค้าในระบบ
+            ไม่พบรายชื่อรถในระบบ
         </div>
     </div>
 </template>
