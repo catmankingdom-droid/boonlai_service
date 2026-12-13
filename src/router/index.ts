@@ -78,6 +78,12 @@ const router = createRouter({
       name: 'userlogin',
       component: () => import('../views/UserLogin.vue'),
     },
+    {
+    path: '/customers/:id',
+    name: 'customer-detail',
+    component: () => import('../views/SingleInfo/CustomerInfo.vue'),
+    props: true, // ช่วยให้รับ id เป็น prop ได้สะดวกขึ้น (หรืออ่านผ่าน route.params.id ก็ได้)
+}
   ],
 })
 

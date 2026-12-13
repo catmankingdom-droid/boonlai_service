@@ -2,7 +2,13 @@
 import { ref, onMounted } from 'vue'
 
 import { supabase } from '../stores/supabaseClient'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
+
+/*const goToCustomerList = () => {
+    router.push('/customerlist')
+}*/
 const isFilter = ref(false);
 const isLoading = ref(false);
 
@@ -27,6 +33,13 @@ const fetchCustomers = async () => {
 onMounted(() => {
     fetchCustomers()
 })
+
+const openCustomerDetail = (customerId: number) => {
+    router.push({
+        name: 'customer-detail',
+        params: { id: customerId },
+    })
+}
 </script>
 
 <template>
@@ -64,7 +77,8 @@ onMounted(() => {
 
                 <ul class="grid grid-cols-3 gap-4">
                     <li v-for="c in customers" :key="c.id" class="border-2 border-gray-400 rounded-lg">
-                        {{ c.name }} ({{ c.phone_num }})
+                        <span>{{ c.name }} ({{ c.phone_num }})</span>
+                        <div @click="openCustomerDetail(c.id)">กด</div>
                     </li>
                 </ul>
             </div>

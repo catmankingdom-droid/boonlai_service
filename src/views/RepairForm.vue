@@ -6,6 +6,7 @@ import CustomerForm, { type CreatedCustomer } from '../stores/CustomerForm.vue'
 import CarForm from '@/stores/CarForm.vue'
 import CarAutocomplete from '@/stores/CarAutocomplete.vue'
 import DiagnosticsField from '@/stores/DiagnosticsField.vue'
+import PartField from '@/stores/AboutDiagnostic/PartField.vue'
 
 export interface RepairFormData {
     customer_id: number | null
@@ -14,7 +15,7 @@ export interface RepairFormData {
     labor_cost: number
 }
 
-export interface CreatedPart extends RepairFormData {
+export interface CreatedRepair extends RepairFormData {
     id: number
 }
 
@@ -146,7 +147,11 @@ const submitForm = async () => {
         isProcessing.value = false
     }
 
-    DiagnosticsForm.value.saveToDatabase(RepairId.value)
+    const diagnosticsSaved = await DiagnosticsForm.value?.saveToDatabase(RepairId.value)
+    if (diagnosticsSaved === false) {
+        errorMessage.value = 'บันทึกใบซ่อมแล้ว แต่บันทึกข้อมูลการวินิจฉัยไม่สำเร็จ'
+        return
+    }
 
 }
 
@@ -271,11 +276,10 @@ const submitForm = async () => {
             <br>
             <div class="grid  grid-cols-2 gap-8 items-start">
                 <div class="">
-
-
                     <DiagnosticsField ref="DiagnosticsForm" />
-
-
+                </div>
+                <div class="">
+                    <PartField ref="PartForm" />
                 </div>
             </div>
             <br>

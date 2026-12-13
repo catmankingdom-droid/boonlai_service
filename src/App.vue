@@ -11,77 +11,41 @@ import HelloWorld from './components/HelloWorld.vue'
 </script>
 
 <template>
-
   <header>
-
-
-
-
-
     <div class="wrapper h-full self-center">
 
-      <!-- <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" /> -->
-
-
-
       <nav>
-
         <RouterLink to="/repairform">เพิ่มการรับการซ่อม</RouterLink>
-
       </nav>
 
       <nav>
-
         <RouterLink to="/customerlist">รายชื่อลูกค้า</RouterLink>
-
         <RouterLink to="/addcustomer">เพิ่มลูกค้า</RouterLink>
-
       </nav>
 
       <nav>
-
         <RouterLink to="/carlist">รายชื่อรถที่มาเข้ารับบริการ</RouterLink>
-
         <RouterLink to="/addcar">เพิ่มรายชื่อรถ</RouterLink>
-
       </nav>
 
       <nav>
-
         <RouterLink to="/partlist">คลังอุปกรณ์</RouterLink>
-
         <RouterLink to="/addpart">เพิ่มอะไหล่</RouterLink>
-
       </nav>
 
       <nav>
-
         <RouterLink to="/">แสดงรายรับรายจ่าย</RouterLink>
-
       </nav>
 
       <nav>
-
         <RouterLink to="/userregister">Register</RouterLink>
-
         <RouterLink to="/userlogin">Login</RouterLink>
-
         <RouterLink to="/userstatus">User Status</RouterLink>
-
-
-
       </nav>
 
     </div>
-
   </header>
-
-
-
   <RouterView />
-
-
-
 </template>
 
 <style scoped>
