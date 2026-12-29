@@ -3,9 +3,11 @@ import { ref } from 'vue'
 import { supabase } from './supabaseClient' // ปรับ path ตามโปรเจกต์ของคุณ
 
 export interface CustomerOption {
-    id: number | string
+    id: number
     name: string
-    phone_num: string | null
+    phone_num: string
+    contact_info: string | null
+    address: string | null
 }
 
 // ส่งข้อมูลลูกค้าที่ถูกเลือกกลับไปยัง Component แม่ (หน้าฟอร์มกรอกข้อมูลรถ)
@@ -43,7 +45,7 @@ const handleInput = () => {
     searchTimeout = setTimeout(async () => {
         const { data, error } = await supabase
             .from('customers')
-            .select('id, name, phone_num')
+            .select('id, name, phone_num,contact_info,address')
             .ilike('name', `%${searchQuery.value}%`) // ค้นหาเทียบเคียงตัวอักษร
             .limit(5) // จำกัดผลลัพธ์ไม่ให้ Dropdown ยาวเกินไป
         isProcessing.value = false
@@ -77,9 +79,9 @@ const forcedCustomerId = (custId: number) => {
     searchTimeout = setTimeout(async () => {
         const { data, error } = await supabase
             .from('customers')
-            .select('id, name, phone_num')
-            .eq('id', custId).single()
-
+            .select('id, name, phone_num,contact_info,address')
+            .eq('id', custId)
+            .single()
         isProcessing.value = false
 
         if (error) {

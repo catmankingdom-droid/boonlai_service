@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import { supabase } from '../stores/supabaseClient.ts'
 
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -82,6 +83,13 @@ const router = createRouter({
     path: '/customers/:id',
     name: 'customer-detail',
     component: () => import('../views/SingleInfo/CustomerInfo.vue'),
+    props: true, // ช่วยให้รับ id เป็น prop ได้สะดวกขึ้น (หรืออ่านผ่าน route.params.id ก็ได้)
+}
+,
+    {
+    path: '/vehicle/:id',
+    name: 'vehicle-detail',
+    component: () => import('../views/SingleInfo/VehicleInfo.vue'),
     props: true, // ช่วยให้รับ id เป็น prop ได้สะดวกขึ้น (หรืออ่านผ่าน route.params.id ก็ได้)
 }
   ],

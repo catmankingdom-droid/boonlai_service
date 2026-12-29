@@ -34,7 +34,9 @@ onMounted(() => {
 </script>
 
 <template>
+
   <main>
+
     <div>
       <div class="pl-4 m-4">
         <div class="flex gap-4">
@@ -57,10 +59,7 @@ onMounted(() => {
           </div>
         </div>
         <br>
-        <div
-          class="h-80 w-180 bg-neutral-400 border-4 border-purple-600 rounded-lg flex items-center justify-center text-3xl text-black ">
-          graph infomation
-        </div>
+
       </div>
     </div>
   </main>

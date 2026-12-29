@@ -1,157 +1,155 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+import { computed } from 'vue'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 
-/*const currentUser = ref(null) v-if="currentUser != null"  <div v-else class="">
-    <RouterLink to="/userregister">Register</RouterLink>
-    <RouterLink to="/userlogin">Login</RouterLink>
-    <RouterView />
-  </div>*/
+const route = useRoute()
+
+const ROUTE_TITLES: Record<string, string> = {
+  '/': 'ภาพรวม',
+  '/repairform': 'ใบซ่อม',
+  '/carlist': 'รถยนต์',
+  '/customerlist': 'ลูกค้า',
+  '/partlist': 'อะไหล่และสินค้า',
+}
+
+// ค่านี้จะเปลี่ยนอัตโนมัติทุกครั้งที่ route.path เปลี่ยน
+const titleName = computed(() => {
+  return ROUTE_TITLES[route.path] ?? ''
+})
+
+
+const getDate = () => {
+  const now = new Date()
+  const dayList: Array<string> = ["อาทิตย์ที่ ", "จันทร์ที่ ", "อังคารที่ ", "พุทที่ ", "พฤหัสที่ ", "ศุกร์ที่ ", "เสาร์ที่ "]
+  const monthList: Array<string> = ["มกราคม ", "กุมภาพันธ์ ", "มีนาคม ", "เมษายน ", "พฤษภาคม ", "มิถุนายน ", "กรกฎาคม ", "สิงหาคม ", "กันยายน ", "ตุลาคม ", "พฤศจิกายน ", "ธันวาคม "]
+  return dayList[now.getDay()] + "" + now.getDate() + " " + monthList[now.getMonth()] + (now.getFullYear() + 543)
+}
+
+
 </script>
 
 <template>
-  <header>
-    <div class="wrapper h-full self-center">
+  <div class="flex bg-[#f4f6fa] min-h-screen text-sm text-[#202b3c] font-['Prompt',_'Noto_Sans_Thai',_sans-serif]">
+    <aside id="sidebar"
+      class="flex min-h-screen grow-0 shrink-0 basis-[252px] flex-col bg-[#17243a] px-[17px] pb-4 pt-[25px] text-white max-[760px]:basis-[220px] max-[760px]:px-3">
+      <div class="flex items-center gap-[11px] px-[10px] pb-[37px]">
+        <div class="grid size-[39px] shrink-0 place-items-center rounded-xl bg-[#4778f2] text-[23px] font-bold">B</div>
+        <div>
+          <b class="block text-lg tracking-[.2px]">Boonlai Service</b>
+          <small class="mt-px block text-[9px] tracking-[1.5px] text-[#91a0b9]">WORKSHOP MANAGER</small>
+        </div>
+      </div>
 
-      <nav>
-        <RouterLink to="/repairform">เพิ่มการรับการซ่อม</RouterLink>
+      <div class="px-3 pb-3 text-[10px] tracking-[1.2px] text-[#75849e]">เมนูหลัก</div>
+      <nav class="grid gap-1.5" aria-label="เมนูหลัก">
+        <RouterLink to="/"
+          class="flex items-center gap-3 rounded-[9px] border-0 bg-transparent px-[13px] py-3 text-left text-[#b6c1d3] no-underline transition-[background-color,color] duration-200 hover:bg-[#2a3b59] hover:text-white"
+          :class="route.path === '/' ? 'bg-[#2a3b59] text-white shadow-[inset_3px_0_#6c92ff]' : ''">
+          <span class="w-5 text-center text-base" aria-hidden="true">▦</span> ภาพรวม
+        </RouterLink>
+        <RouterLink to="/repairform"
+          class="flex items-center gap-3 rounded-[9px] border-0 bg-transparent px-[13px] py-3 text-left text-[#b6c1d3] no-underline transition-[background-color,color] duration-200 hover:bg-[#2a3b59] hover:text-white"
+          :class="route.path === '/repairform' ? 'bg-[#2a3b59] text-white shadow-[inset_3px_0_#6c92ff]' : ''">
+          <span class="w-5 text-center text-base" aria-hidden="true">🔧</span> งานซ่อม
+        </RouterLink>
+
+        <div class="grid gap-0.5">
+          <RouterLink to="/customerlist"
+            class="flex items-center gap-3 rounded-[9px] border-0 bg-transparent px-[13px] py-3 text-left text-[#b6c1d3] no-underline transition-[background-color,color] duration-200 hover:bg-[#2a3b59] hover:text-white"
+            :class="['/customerlist', '/addcustomer'].includes(route.path) || route.path.startsWith('/customers/')
+              ? 'bg-[#2a3b59] text-white shadow-[inset_3px_0_#6c92ff]'
+              : ''">
+            <span class="w-5 text-center text-base" aria-hidden="true">♙</span> ลูกค้า
+          </RouterLink>
+          <!--<RouterLink to="/addcustomer" class="subnav-item">เพิ่มลูกค้า</RouterLink>-->
+        </div>
+
+        <div class="grid gap-0.5">
+          <RouterLink to="/carlist"
+            class="flex items-center gap-3 rounded-[9px] border-0 bg-transparent px-[13px] py-3 text-left text-[#b6c1d3] no-underline transition-[background-color,color] duration-200 hover:bg-[#2a3b59] hover:text-white"
+            :class="['/carlist', '/addcar'].includes(route.path) || route.path.startsWith('/vehicle/')
+              ? 'bg-[#2a3b59] text-white shadow-[inset_3px_0_#6c92ff]'
+              : ''">
+            <span class="w-5 text-center text-base" aria-hidden="true">🚘</span> รถยนต์
+          </RouterLink>
+          <!--<RouterLink to="/addcar" class="subnav-item">เพิ่มรถยนต์</RouterLink>-->
+        </div>
+
+        <div class="grid gap-0.5">
+          <RouterLink to="/partlist"
+            class="flex items-center gap-3 rounded-[9px] border-0 bg-transparent px-[13px] py-3 text-left text-[#b6c1d3] no-underline transition-[background-color,color] duration-200 hover:bg-[#2a3b59] hover:text-white"
+            :class="['/partlist', '/addpart'].includes(route.path)
+              ? 'bg-[#2a3b59] text-white shadow-[inset_3px_0_#6c92ff]'
+              : ''">
+            <span class="w-5 text-center text-base" aria-hidden="true">▤</span> อะไหล่และสินค้า
+          </RouterLink>
+          <!--<RouterLink to="/addpart" class="subnav-item">เพิ่มอะไหล่</RouterLink>-->
+        </div>
+
+        <div class="grid gap-0.5">
+          <RouterLink to="/partlist"
+            class="flex items-center gap-3 rounded-[9px] border-0 bg-transparent px-[13px] py-3 text-left text-[#b6c1d3] no-underline transition-[background-color,color] duration-200 hover:bg-[#2a3b59] hover:text-white"
+            :class="['/partlist', '/addpart'].includes(route.path)
+              ? 'bg-[#2a3b59] text-white shadow-[inset_3px_0_#6c92ff]'
+              : ''">
+            <span class="w-5 text-center text-base" aria-hidden="true">▥</span> รายงาน
+          </RouterLink>
+          <!--<RouterLink to="/addpart" class="subnav-item">เพิ่มอะไหล่</RouterLink>-->
+        </div>
+
+        <div class="grid gap-0.5">
+          <RouterLink to="/partlist"
+            class="flex items-center gap-3 rounded-[9px] border-0 bg-transparent px-[13px] py-3 text-left text-[#b6c1d3] no-underline transition-[background-color,color] duration-200 hover:bg-[#2a3b59] hover:text-white"
+            :class="['/partlist', '/addpart'].includes(route.path)
+              ? 'bg-[#2a3b59] text-white shadow-[inset_3px_0_#6c92ff]'
+              : ''">
+            <span class="w-5 text-center text-base" aria-hidden="true">◷</span> ประวัติการแก้ไข
+          </RouterLink>
+          <!--<RouterLink to="/addpart" class="subnav-item">เพิ่มอะไหล่</RouterLink>-->
+        </div>
       </nav>
 
-      <nav>
-        <RouterLink to="/customerlist">รายชื่อลูกค้า</RouterLink>
-        <RouterLink to="/addcustomer">เพิ่มลูกค้า</RouterLink>
-      </nav>
 
-      <nav>
-        <RouterLink to="/carlist">รายชื่อรถที่มาเข้ารับบริการ</RouterLink>
-        <RouterLink to="/addcar">เพิ่มรายชื่อรถ</RouterLink>
-      </nav>
+      <div class="mt-auto">
+        <div class="relative mx-0.5 mb-[19px] mt-[15px] rounded-xl bg-[#223653] p-[15px] text-[11px] text-[#dce4f1]">
+          <div class="mb-[7px] text-[19px] text-[#ffca68]" aria-hidden="true">✦</div>
+          <b class="text-xs">Boonlai Service</b>
+          <p class="mb-[11px] mt-[5px] text-[#aab8cd]">จัดการงานซ่อม ลูกค้า และอะไหล่</p>
+          <span class="mr-1 inline-block size-[7px] rounded-full bg-[#42cf9b]"></span> Workshop manager
+        </div>
 
-      <nav>
-        <RouterLink to="/partlist">คลังอุปกรณ์</RouterLink>
-        <RouterLink to="/addpart">เพิ่มอะไหล่</RouterLink>
-      </nav>
+        <div class="flex items-center gap-[10px] px-1">
+          <div class="min-w-0 flex-1">
+            <RouterLink to="/userstatus"
+              class="text-[#b6c1d3] no-underline transition-colors hover:text-white flex text-center p-3 border rounded-md"
+              title="สถานะผู้ใช้" aria-label="สถานะผู้ใช้"> ⚙ ตั้งค่า
+            </RouterLink>
+          </div>
 
-      <nav>
-        <RouterLink to="/">แสดงรายรับรายจ่าย</RouterLink>
-      </nav>
+        </div>
+        <!--<RouterLink to="/userregister">Register</RouterLink>
+          <RouterLink to="/userlogin">Login</RouterLink>-->
 
-      <nav>
-        <RouterLink to="/userregister">Register</RouterLink>
-        <RouterLink to="/userlogin">Login</RouterLink>
-        <RouterLink to="/userstatus">User Status</RouterLink>
-      </nav>
+      </div>
+    </aside>
 
+    <div class="flex-1 "> <!-- class="min-w-0  p-6 max-[760px]:px-3 max-[760px]:py-4" -->
+      <header
+        class=" p-6 topbar w-full border border-[#e9edf3] bg-white grid  grid-cols-7 justify-between content-center"
+        style="height: 110px;">
+        <div class="Topleft col-start-1 col-span-2 self-center">
+          <h6 class="text-xs font-light">
+            Boonlai Service / {{ titleName }}
+          </h6>
+          <h1 class="text-2xl font-semibold">{{ titleName }}</h1>
+        </div>
+        <div class="Topright col-end-8 col-span-2 content-center justify-end flex gap-4">
+          <div class="self-center ">{{ getDate() }}</div><!--
+          <button title="การแจ้งเตือน"
+            class="bg-[#f4f6fa] text-xl size-10 rounded-md cursor-pointer place-self-center">♧<i></i></button>-->
+        </div>
+      </header>
+      <RouterView />
     </div>
-  </header>
-  <RouterView />
+  </div>
 </template>
-
-<style scoped>
-/*   <template v-if="currentUser!=null">
- <template v-else>
-  <header>
-
-
-    <div class="wrapper h-full self-center">
-      <!-- <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" /> -->
-
-      <nav>
-        <RouterLink to="/repairform">เพิ่มการรับการซ่อม</RouterLink>
-      </nav>
-      <nav>
-        <RouterLink to="/customerlist">รายชื่อลูกค้า</RouterLink>
-        <RouterLink to="/addcustomer">เพิ่มลูกค้า</RouterLink>
-      </nav>
-      <nav>
-        <RouterLink to="/carlist">รายชื่อรถที่มาเข้ารับบริการ</RouterLink>
-        <RouterLink to="/addcar">เพิ่มรายชื่อรถ</RouterLink>
-      </nav>
-      <nav>
-        <RouterLink to="/partlist">คลังอุปกรณ์</RouterLink>
-        <RouterLink to="/addpart">เพิ่มอะไหล่</RouterLink>
-      </nav>
-      <nav>
-        <RouterLink to="/">แสดงรายรับรายจ่าย</RouterLink>
-      </nav>
-      <nav>
-
-        <RouterLink to="/userstatus">User Status</RouterLink>
-        <RouterLink to="/userregister">Register</RouterLink>
-        <RouterLink to="/userlogin">Login</RouterLink>
-      </nav>
-    </div>
-  </header>
-
-  <RouterView />
-
-</template>      */
-header {
-  line-height: 1.5;
-  max-height: 300vh;
-  border-right: 2px solid #000000;
-  /*สร้างเส้นขอบสีดำหนา 2px ทางฝั่งขวา*/
-  min-height: 100vh;
-  /* ยืดเส้นกั้นให้ยาวลงมาสุดขอบล่างหน้าจอ */
-  /*padding-right: 1.5rem;*/
-  /* เว้นระยะห่างด้านขวาไม่ให้ข้อความชิดเส้นเกินไป */
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-nav {
-  width: 100%;
-  font-size: 80%;
-  text-align: center;
-  margin-top: 2rem;
-}
-
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    /*padding-right: calc(var(--section-gap) / 2);*/
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
-
-    padding: 1rem 0;
-    margin-top: 1rem;
-  }
-}
-</style>
