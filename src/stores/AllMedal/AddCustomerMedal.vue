@@ -11,7 +11,7 @@ const errorMessage = ref<string | null>(null);
 const successMessage = ref<string | null>(null)
 
 const submitForm = () => {
-    if (isEditCustomer) {
+    if (isEditCustomer.value) {
         customerEditButton()
     } else {
         customerAddButton()

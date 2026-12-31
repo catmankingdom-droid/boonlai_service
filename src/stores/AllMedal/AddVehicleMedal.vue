@@ -28,7 +28,7 @@ const closeAddVehicleModal = () => {
 }
 
 const submitForm = () => {
-    if (isEditVehicle) {
+    if (isEditVehicle.value) {
         customerEditButton()
     } else {
         vehicleAddButton()

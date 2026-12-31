@@ -20,7 +20,7 @@ const titleName = computed(() => {
 
 const getDate = () => {
   const now = new Date()
-  const dayList: Array<string> = ["อาทิตย์ที่ ", "จันทร์ที่ ", "อังคารที่ ", "พุทที่ ", "พฤหัสที่ ", "ศุกร์ที่ ", "เสาร์ที่ "]
+  const dayList: Array<string> = ["อาทิตย์ที่ ", "จันทร์ที่ ", "อังคารที่ ", "พุธที่ ", "พฤหัสที่ ", "ศุกร์ที่ ", "เสาร์ที่ "]
   const monthList: Array<string> = ["มกราคม ", "กุมภาพันธ์ ", "มีนาคม ", "เมษายน ", "พฤษภาคม ", "มิถุนายน ", "กรกฎาคม ", "สิงหาคม ", "กันยายน ", "ตุลาคม ", "พฤศจิกายน ", "ธันวาคม "]
   return dayList[now.getDay()] + "" + now.getDate() + " " + monthList[now.getMonth()] + (now.getFullYear() + 543)
 }
